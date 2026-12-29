@@ -1,0 +1,15 @@
+name: Build BLA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++" \
+            -shared -fPIC -O2 -static-libstdc++ bla_quest.cpp And64InlineHook.cpp -llog -ldl -o libbla.so
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libbla
+          path: libbla.so
+          if-no-files-found: error
